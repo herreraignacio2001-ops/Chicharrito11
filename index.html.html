@@ -474,6 +474,16 @@
       <span id="snowLabel">Nieve: Suave</span>
     </button>
     <span class="h-4 w-px bg-gold-300/25"></span>
+    <audio id="musicaNavidad" src="musica/navidad.mp3" loop preload="auto"></audio>
+<button
+  id="musicToggleBtn"
+  type="button"
+  class="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-gold-200 transition hover:bg-white/10"
+  title="Prender o pausar la canción de Navidad"
+>
+  <span id="musicLabel">🎵 Música: Off</span>
+</button>
+<span class="h-4 w-px bg-gold-300/25"></span>
     <button
       id="loveBurstBtn"
       type="button"
@@ -623,6 +633,7 @@
         <a href="#playlist" class="rounded-full px-3 py-1.5 transition hover:bg-gold-300/20 hover:text-gold-200">Playlist</a>
         <a href="#vales" class="rounded-full px-3 py-1.5 transition hover:bg-gold-300/20 hover:text-gold-200">Vales</a>
         <a href="#baul-de-recuerdos" class="rounded-full px-3 py-1.5 transition hover:bg-gold-300/20 hover:text-gold-200">Baúl</a>
+        <a href="#vacaciones" class="rounded-full px-3 py-1.5 transition hover:bg-gold-300/20 hover:text-gold-200">Vacaciones</a>
       </nav>
 
       <!-- Action Buttons -->
@@ -1199,6 +1210,48 @@
     <!-- =========================================================
          4B. FULL-WIDTH SHOWCASE: "NUESTRO BAÚL DE RECUERDOS"
     ========================================================== -->
+    <!-- =========================================================
+     APARTADO: ¿A DÓNDE NOS IREMOS DE VACACIONES?
+========================================================== -->
+<section id="vacaciones" class="scroll-mt-28 mt-16">
+  <div class="parchment-card relative overflow-hidden rounded-3xl p-6 sm:p-10 text-center shadow-2xl">
+    <span class="pointer-events-none absolute left-5 top-5 text-2xl text-gold-400/35">✈️</span>
+    <span class="pointer-events-none absolute right-5 top-5 text-2xl text-gold-400/35">🎄</span>
+
+    <div class="text-xs font-bold uppercase tracking-[0.22em] text-wine-700">
+      ✦ Próxima aventura juntos ✦
+    </div>
+    <h2 class="mt-1 font-script text-5xl sm:text-6xl text-wine-800 leading-tight">
+      ¿A dónde nos iremos de vacaciones?
+    </h2>
+    <p class="mt-2 max-w-xl mx-auto text-sm sm:text-base text-ink/85">
+      Apretá el botón para dejar que el destino decida nuestra próxima escapada, <span class="font-bold text-wine-800 js-nickname">mi chuchu</span>.
+    </p>
+
+    <button
+      id="btnVacacionesAzar"
+      type="button"
+      class="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-wine-800 via-wine-700 to-wine-600 px-7 py-3 text-sm font-bold text-parchment-50 shadow-xl transition hover:scale-105 hover:brightness-110 active:scale-95"
+    >
+      <span>¡Sorprendeme! 🎲✈️</span>
+    </button>
+
+    <div id="resultadoVacaciones" class="mt-7 hidden flex-col items-center">
+      <div class="polaroid-frame w-full max-w-md rounded-2xl p-3 sm:p-4">
+        <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-gold-300/60 bg-wine-950">
+          <img
+            id="fotoVacaciones"
+            src=""
+            alt="Destino de vacaciones"
+            class="h-full w-full object-cover transition duration-500"
+          />
+        </div>
+        <h3 id="tituloVacaciones" class="mt-3 font-display text-2xl font-bold text-wine-900"></h3>
+        <p id="fraseVacaciones" class="mt-1 text-xs sm:text-sm italic text-ink/80"></p>
+      </div>
+    </div>
+  </div>
+</section>
     <section id="baul-de-recuerdos" class="scroll-mt-28 mt-16">
       <div
         id="openVaultCard"
@@ -3177,5 +3230,108 @@
       });
     })();
   </script>
+  <script>
+  (function () {
+    // 1. Foto principal fija de Navidad al entrar
+    const mainImg = document.getElementById('mainPhotoImg');
+    const mainPlaceholder = document.getElementById('mainPhotoPlaceholder');
+    if (mainImg && mainPlaceholder && !mainImg.getAttribute('src')) {
+      mainImg.src = 'WhatsApp Image 2026-12-21 at 12.05.33 (2)';
+      mainImg.classList.remove('hidden');
+      mainPlaceholder.classList.add('hidden');
+    }
+
+    // 2. Vacaciones al azar con las fotos subidas
+    const destinosVacaciones = [
+      {
+        img: 'WhatsApp Image 2026-12-21 at 12.05.33 (1)',
+        titulo: 'Una playa paradisíaca 🏖️',
+        frase: 'Sol, mar, palmeras y vos: el plan perfecto.'
+      },
+      {
+        img: 'WhatsApp Image 2026-12-21 at 12.05.33',
+        titulo: 'París y la Torre Eiffel 🗼',
+        frase: 'Una foto así de linda en la ciudad del amor.'
+      },
+      {
+        img: 'WhatsApp Image 2026-12-21 at 12.05.32',
+        titulo: 'Roma y el Coliseo 🏛️',
+        frase: 'Listos para conquistar Roma (y reírnos en el intento).'
+      },
+      {
+        img: 'WhatsApp Image 2026-12-21 at 12.05.32 (1)',
+        titulo: '¡Al Everest! 🏔️',
+        frase: 'Porque con vos me animo a llegar a la cima del mundo.'
+      }
+    ];
+
+    const btnVac = document.getElementById('btnVacacionesAzar');
+    const resVac = document.getElementById('resultadoVacaciones');
+    const imgVac = document.getElementById('fotoVacaciones');
+    const titVac = document.getElementById('tituloVacaciones');
+    const fraVac = document.getElementById('fraseVacaciones');
+    let ultimoIndice = -1;
+
+    if (btnVac) {
+      btnVac.addEventListener('click', () => {
+        let idx;
+        do {
+          idx = Math.floor(Math.random() * destinosVacaciones.length);
+        } while (idx === ultimoIndice && destinosVacaciones.length > 1);
+        ultimoIndice = idx;
+
+        const elegido = destinosVacaciones[idx];
+        imgVac.src = elegido.img;
+        titVac.textContent = elegido.titulo;
+        fraVac.textContent = elegido.frase;
+        resVac.classList.remove('hidden');
+        resVac.classList.add('flex');
+      });
+    }
+
+    // 3. Música de Navidad apenas entrás (o al tocar el corazón / pantalla)
+    const audio = document.getElementById('musicaNavidad');
+    const btnMusic = document.getElementById('musicToggleBtn');
+    const labelMusic = document.getElementById('musicLabel');
+
+    function actualizarBotonMusica() {
+      if (!audio || !labelMusic) return;
+      labelMusic.textContent = audio.paused ? '🎵 Música: Off' : '🎵 Música: On';
+    }
+
+    function intentarReproducir() {
+      if (!audio) return;
+      audio.volume = 0.6;
+      audio.play().then(actualizarBotonMusica).catch(() => {});
+    }
+
+    window.addEventListener('load', intentarReproducir);
+
+    const iniciarAlInteractuar = () => {
+      intentarReproducir();
+      document.removeEventListener('click', iniciarAlInteractuar);
+      document.removeEventListener('touchstart', iniciarAlInteractuar);
+    };
+    document.addEventListener('click', iniciarAlInteractuar);
+    document.addEventListener('touchstart', iniciarAlInteractuar);
+
+    const enterHeartBtn = document.getElementById('enterHeartBtn');
+    if (enterHeartBtn) {
+      enterHeartBtn.addEventListener('click', intentarReproducir);
+    }
+
+    if (btnMusic && audio) {
+      btnMusic.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (audio.paused) {
+          audio.play().then(actualizarBotonMusica).catch(() => {});
+        } else {
+          audio.pause();
+          actualizarBotonMusica();
+        }
+      });
+    }
+  })();
+</script>
 </body>
 </html>
