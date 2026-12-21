@@ -3236,33 +3236,34 @@
     const mainImg = document.getElementById('mainPhotoImg');
     const mainPlaceholder = document.getElementById('mainPhotoPlaceholder');
     if (mainImg && mainPlaceholder && !mainImg.getAttribute('src')) {
-      mainImg.src = 'WhatsApp Image 2026-12-21 at 12.05.33 (2)';
+      mainImg.src = 'WhatsApp Image 2026-12-21 at 12.05.33 (2).jpeg';
       mainImg.classList.remove('hidden');
       mainPlaceholder.classList.add('hidden');
     }
 
     // 2. Vacaciones al azar con las fotos subidas
-    const destinosVacaciones = [
-      {
-        img: 'WhatsApp Image 2026-12-21 at 12.05.33 (1)',
-        titulo: 'Una playa paradisíaca 🏖️',
-        frase: 'Sol, mar, palmeras y vos: el plan perfecto.'
-      },
-      {
-        img: 'WhatsApp Image 2026-12-21 at 12.05.33',
-        titulo: 'París y la Torre Eiffel 🗼',
-        frase: 'Una foto así de linda en la ciudad del amor.'
-      },
-      {
-        img: 'WhatsApp Image 2026-12-21 at 12.05.32',
-        titulo: 'Roma y el Coliseo 🏛️',
-        frase: 'Listos para conquistar Roma (y reírnos en el intento).'
-      },
-      {
-        img: 'WhatsApp Image 2026-12-21 at 12.05.32 (1)',
-        titulo: '¡Al Everest! 🏔️',
-        frase: 'Porque con vos me animo a llegar a la cima del mundo.'
-      }
+ const destinosVacaciones = [
+  {
+    img: 'WhatsApp Image 2026-12-21 at 12.05.33 (1).jpeg',
+    titulo: 'Una playa paradisíaca 🏖️',
+    frase: 'Sol, mar, palmeras y vos: el plan perfecto.'
+  },
+  {
+    img: 'WhatsApp Image 2026-12-21 at 12.05.33.jpeg',
+    titulo: 'París y la Torre Eiffel 🗼',
+    frase: 'Una foto así de linda en la ciudad del amor.'
+  },
+  {
+    img: 'WhatsApp Image 2026-12-21 at 12.05.32.jpeg',
+    titulo: 'Roma y el Coliseo 🏛️',
+    frase: 'Listos para conquistar Roma (y reírnos en el intento).'
+  },
+  {
+    img: 'WhatsApp Image 2026-12-21 at 12.05.32 (1).jpeg',
+    titulo: '¡Al Everest! 🏔️',
+    frase: 'Porque con vos me animo a llegar a la cima del mundo.'
+  }
+];
     ];
 
     const btnVac = document.getElementById('btnVacacionesAzar');
