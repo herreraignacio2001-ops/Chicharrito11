@@ -1663,12 +1663,33 @@
             'Hola mi chuchu,\n\nEste año le pedí un solo deseo a la Navidad: seguir caminando de tu mano. Si tuviera que elegir mil veces, te volvería a elegir a vos por tu risa contagiosa, tu corazón gigante y esa forma tan única que tenés de hacerme bien.\n\nGracias por este hermoso noviazgo que vamos construyendo juntos. Que esta Navidad te devuelva multiplicado todo el amor que me regalás cada día. Prometo seguir cuidándote, escuchándote y haciéndote reír en cada capítulo que nos toque vivir.\n\nFeliz Navidad, mi amor. ❤️'
         },
         photos: [],
-        timeline: [
-          { year: '2023', subtitle: 'Donde todo empezó a iluminarse ✨', photo: '', note: '' },
-          { year: '2024', subtitle: 'Nuestro gran sí · 11/05/2024 💍', photo: '', note: '' },
-          { year: '2025', subtitle: 'Creciendo y soñando juntos 🎄', photo: '', note: '' },
-          { year: '2026', subtitle: 'El amor que seguimos eligiendo ❤️', photo: '', note: '' }
+                timeline: [
+          {
+            year: '2023',
+            subtitle: 'Donde todo empezó a iluminarse ✨',
+            photo: 'Screenshot_2026-12-23-17-28-37-092_com.google.android.apps.photos.jpg',
+            note: ''
+          },
+          {
+            year: '2024',
+            subtitle: 'Nuestro gran sí · 11/05/2024 💍',
+            photo: 'Screenshot_2026-12-23-17-29-07-659_com.google.android.apps.photos.jpg',
+            note: ''
+          },
+          {
+            year: '2025',
+            subtitle: 'Creciendo y soñando juntos 🎄',
+            photo: 'Screenshot_2026-12-23-17-29-44-145_com.google.android.apps.photos.jpg',
+            note: ''
+          },
+          {
+            year: '2026',
+            subtitle: 'El amor que seguimos eligiendo ❤️',
+            photo: 'Screenshot_2026-12-23-17-29-59-480_com.google.android.apps.photos.jpg',
+            note: ''
+          }
         ],
+      
         feedbackBox: [],
         vaultItems: [
           {
@@ -1805,8 +1826,16 @@
             ...parsed,
             settings: mergedSettings
           };
-          if (!Array.isArray(merged.timeline) || merged.timeline.length !== 4) {
+                    if (!Array.isArray(merged.timeline) || merged.timeline.length !== 4) {
             merged.timeline = structuredClone(DEFAULT_STATE.timeline);
+          } else {
+            merged.timeline = merged.timeline.map((item, idx) => ({
+              ...DEFAULT_STATE.timeline[idx],
+              ...item,
+              photo: item.photo || DEFAULT_STATE.timeline[idx].photo
+            }));
+          }
+
           }
           if (!Array.isArray(merged.feedbackBox)) {
             merged.feedbackBox = [];
